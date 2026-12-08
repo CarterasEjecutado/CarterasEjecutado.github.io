@@ -44,7 +44,7 @@ function agregarFila(numeroFila){
 
     fila.innerHTML = `
                            <td 
-                                <input type="text" name="NoTurnadoR${i}"  id="NoTurnadoR${i}" readonly>
+                                <input type="text" name="noTurnadoR${i}"  id="NoTurnadoR${i}" readonly data-original="noTurnado" data-fila=i>
                                 
                                 > </td>                    
          
@@ -61,25 +61,18 @@ function agregarFila(numeroFila){
                             <input type="text" name="tipoDocumentoR${i}" id="tipoDocumentoR${i}" readonly>
                      </td>
                      
-                     <td >
-                     <input 
-                     readonly 
-                     class="paso"
-                     name="turnadoAR${i}"
-                     id="turnadoAR${i}"
-                     readonly
-                     > 
-                    </td>
+                     
+
                      <td>
-                                <input type="text" name="correspondenciaR${i}" id="correspondenciaR${i}" readonly>
+                                <textarea type="text" name="correspondenciaR${i}" id="correspondenciaR${i}" readonly></textarea>
                        </td>
                                       
                        <td>
-                                      <input type="date" name="fechaFolioR${i}" id="fechaFolioR${i}" readonly>
+                                      <input type="date" name="fechaFolioR${i}" id="fechaFolioR${i}" readonly></textarea>
                        </td>
                                       
                         <td>
-                                      <input type="text" name="noOficioR${i}" id="noOficioR${i}" readonly>
+                                      <textarea type="text" name="noOficioR${i}" id="noOficioR${i}" readonly></textarea>
 
                         </td>   
                       
@@ -90,7 +83,7 @@ function agregarFila(numeroFila){
 
                         <td>
                              
-                                   <input type="text" name="dirigidoAR${i}" id="dirigidoAR${i}"readonly>
+                                   <textarea type="text" name="dirigidoAR${i}" id="dirigidoAR${i}"readonly></textarea>
 
                         </td>
                          
@@ -139,7 +132,20 @@ function agregarFila(numeroFila){
                              <input type="date"  name="fechaLimiteR${i}"  id="fechaLimiteR${i}" readonly>
 
                      </td>     
-                             
+                     
+                
+                    <td >
+                     <textarea 
+                     readonly 
+                     class=" "
+                     name="turnadoAR${i}"
+                     id="turnadoAR${i}"
+                     readonly
+                     ></textarea>
+                    </td>
+
+
+
                       <td>
                                      <input type="date" name="fechaTurnadoR${i}" id="fechaTurnadoR${i}" readonly>
 
@@ -148,43 +154,45 @@ function agregarFila(numeroFila){
                     
                     
                         <td> 
-                            <input class="label_table" type="text" name="medioTurnadoR${i}" id="medioTurnadoR${i}" readonly>
+                            <textarea class="label_table" type="text" name="medioTurnadoR${i}" id="medioTurnadoR${i}" readonly></textarea>
                        </td>     
                         <td>     
-                                  <input type="text" name="instruccionR${i}" id="instruccionR${i}" readonly>
+                                  <textarea type="text" name="instruccionR${i}" id="instruccionR${i}" readonly></textarea>
                         </td>     
                         <td>
-                                     <input type="text" name="archivadoEnR${i}" id="archivadoEnR${i}" readonly>
+                                     <textarea type="text" name="archivadoEnR${i}" id="archivadoEnR${i}" readonly></textarea>
                         </td>
                         
-                        <td>
+                        <td class="paso">
                         <input type="checkbox"  name="recepciondeAcuseA1R${i}" id="recepciondeAcuseA1R${i}">    
                         <input type="date"  name="FRecepciondeAcuseA1R${i}" id="FRecepciondeAcuseA1R${i}">
                         
                         </td>     
                            <td>
-                                     <input  type="text" name="estatusA1R${i}" id="estatusA1R${i}">
+                                     <textarea  type="text" name="estatusA1R${i}" id="estatusA1R${i}">
                          </td>     
                            <td>
                                      <textarea name="observacionesA1R${i}" id="observacionesA1R${i}" ></textarea>
                           </td>     
                           <td>
-                                     <input type="file" name="archivoRespuestaA1R${i}" id="archivoRespuestaA1R${i}">
+                                     <textarea type="file" name="archivoRespuestaA1R${i}" id="archivoRespuestaA1R${i}"></textarea>
                           </td>
                            
-                          <td>
+                          <td class="paso">
                         <input type="checkbox"  name="recepciondeAcuseA2R${i}" id="recepciondeAcuseA2R${i}">    
                         <input type="date"  name="FRecepciondeAcuseA2R${i}" id="FRecepciondeAcuseA2R${i}">
                         
                         </td>     
+
                            <td>
-                                     <input  type="text" name="estatusA2R${i}" id="estatusA2R${i}">
+                                     <textarea  type="text" name="estatusA2R${i}" id="estatusA2R${i}"></textarea>
                          </td>     
-                           <td>
+                        
+                         <td>
                                      <textarea name="observacionesA2R${i}" id="observacionesA2R${i}" ></textarea>
                           </td>     
                           <td>
-                                     <input type="file" name="archivoRespuestaA2R${i}" id="archivoRespuestaA2R${i}">
+                                     <textarea type="file" name="archivoRespuestaA2R${i}" id="archivoRespuestaA2R${i}"></textarea>
                           </td>
 
 
@@ -192,53 +200,53 @@ function agregarFila(numeroFila){
 
 
 
-                          <td>
+                          <td class ="paso">
                         <input type="checkbox"  name="recepciondeAcuseA3R${i}" id="recepciondeAcuseA3R${i}">    
                         <input type="date"  name="FRecepciondeAcuseA3R${i}" id="FRecepciondeAcuseA3R${i}">
                         
                         </td>     
                            <td>
-                                     <input  type="text" name="estatusA3R${i}" id="estatusA3R${i}">
+                                     <textarea  type="text" name="estatusA3R${i}" id="estatusA3R${i}"></textarea>
                          </td>     
                            <td>
                                      <textarea name="observacionesA3R${i}" id="observacionesA3R${i}" ></textarea>
                           </td>     
                           <td>
-                                     <input type="file" name="archivoRespuestaA3R${i}" id="archivoRespuestaA3R${i}">
+                                     <textarea type="file" name="archivoRespuestaA3R${i}" id="archivoRespuestaA3R${i}"></textarea>
                           </td>
 
 
-                          <td>
+                          <td class ="paso">
                         <input type="checkbox"  name="recepciondeAcuseA4R${i}" id="recepciondeAcuseA4R${i}">    
                         <input type="date"  name="FRecepciondeAcuseA4R${i}" id="FRecepciondeAcuseA4R${i}">
                         
                         </td>     
                            <td>
-                                     <input  type="text" name="estatusA4R${i}" id="estatusA4R${i}">
+                                     <textarea  type="text" name="estatusA4R${i}" id="estatusA4R${i}"></textarea>
                          </td>     
                            <td>
                                      <textarea name="observacionesA4R${i}" id="observacionesA4R${i}" ></textarea>
                           </td>     
                           <td>
-                                     <input type="file" name="archivoRespuestaA4R${i}" id="archivoRespuestaA4R${i}">
+                                     <textarea type="file" name="archivoRespuestaA4R${i}" id="archivoRespuestaA4R${i}"></textarea>
                           </td>
 
 
 
 
-                          <td>
+                          <td class ="paso">
                         <input type="checkbox"  name="recepciondeAcuseA5R${i}" id="recepciondeAcuseA5R${i}">    
                         <input type="date"  name="FRecepciondeAcuseA5R${i}" id="FRecepciondeAcuseA5R${i}">
                         
                         </td>     
                            <td>
-                                     <input  type="text" name="estatusA5R${i}" id="estatusA5R${i}">
+                                     <textarea  type="text" name="estatusA5R${i}" id="estatusA5R${i}"></textarea>
                          </td>     
                            <td>
                                      <textarea name="observacionesA5R${i}" id="observacionesA5R${i}" ></textarea>
                           </td>     
                           <td>
-                                     <input type="file" name="archivoRespuestaA5R${i}" id="archivoRespuestaA5R${i}">
+                                     <textarea type="file" name="archivoRespuestaA5R${i}" id="archivoRespuestaA5R${i}"></textarea>
                           </td>
 
                
@@ -251,7 +259,6 @@ const AreaFolios = new Map([
    
     ["Admin_140601"     ,"Admin"           ],
     ["Acuerdos_140703"  ,"Acuerdos"        ],
-    ["Planeacion_520604","Planeacion"      ],
     ["Sadmin_430709"    ,"Sadministrativos"],
     ["Direc_650478"     ,"Direccion"   ], 
     ["DivPlan_890320"   ,"DivPlaneacion"   ],  
@@ -402,6 +409,36 @@ function terminarEstadoCarga(mensaje) {
 
 
 
+
+
+
+function mostrarEnlaceArchivo(campo, url, nombre) {
+    if (!campo) return;
+
+    let enlace = campo.nextElementSibling;
+
+    if (!enlace?.classList.contains("enlaceArchivoGuardado")) {
+        enlace = document.createElement("a");
+        enlace.className = "enlaceArchivoGuardado";
+        enlace.style.display = "block";
+        enlace.style.marginTop = "5px";
+        campo.insertAdjacentElement("afterend", enlace);
+    }
+
+    if (!url || !/^https:\/\//i.test(url)) {
+        enlace.remove();
+        return;
+    }
+
+    enlace.href = url;
+    enlace.textContent = nombre || "Ver archivo guardado";
+    enlace.target = "_blank";
+    enlace.rel = "noopener noreferrer";
+}
+
+
+
+
 function restaurarTabla(data) {
 
     const tbody = document.getElementById("tablaBody");
@@ -452,7 +489,37 @@ if (campo.type === "checkbox") {
 
 }
         //}
+
+        
+
+        
     });
+   
+    
+
+    for (const i of data.__filas) {
+
+                     // Archivo del registro normal
+                     const nombreNormal = document.getElementById(`nombreaArchivoR${i}`);
+
+                    const urlNormal = data[`urlCarpetaR${i}`];
+
+                    if (nombreNormal) {
+                                   nombreNormal.textContent = "";
+
+                                   mostrarEnlaceArchivo(nombreNormal,urlNormal,data[`nombreaArchivoR${i}`] || "Abrir anexos");
+                    }
+
+                   // Archivos de respuesta de las cinco áreas
+                   for (let a = 1; a <= 5; a++) {
+
+                                  const input = document.getElementById(`archivoRespuestaA${a}R${i}`);
+
+                                  mostrarEnlaceArchivo(input,data[`archivoRespuestaA${a}R${i}`],data[`nombreArchivoRespuestaA${a}R${i}`]|| "Ver archivo guardado");
+                   }
+}
+
+
 }
 const areasRespuesta = {
     1: "Direccion",
@@ -551,6 +618,21 @@ document.getElementById("tablaBody")
                 );
             }
 
+
+
+             if (nombreCampo === "archivoRespuesta") {
+
+                              mostrarEnlaceArchivo(
+                              campoHTML,
+                              respuesta.valor,
+                              valor.nombre
+             );
+
+    campoHTML.value = "";
+}
+
+
+
             console.log("Campo guardado:", campoHTML.name);
 
         } catch (error) {
@@ -636,8 +718,8 @@ function mostrarColumnasPorArea(area) {
              columna++) {
 
             const encabezado = encabezados[columna];
-
-/*            if (encabezado) {
+/*
+            if (encabezado) {
                 encabezado.style.display =
                     visible ? "" : "none";
 
@@ -646,12 +728,12 @@ function mostrarColumnasPorArea(area) {
                     esAdmin ? "visible" : "hidden";
             }
 */
-
-         if (encabezado) {
-    encabezado.style.display = visible ? "" : "none";
-    encabezado.style.visibility = visible ? "visible" : "hidden";
+if (encabezado) {
+                    encabezado.style.display = visible ? "" : "none";
+                    encabezado.style.visibility = visible ? "visible" : "hidden";
 }
-            filas.forEach(fila => {
+
+        filas.forEach(fila => {
 
                 const celda = fila.children[columna];
 
