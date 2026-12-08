@@ -1,10 +1,11 @@
- const formC = document.getElementById("formCaptura");
+  const formC = document.getElementById("formCaptura");
 
  // const aviso = document.getElementById("aviso");   
 
 let urlAnexosActuales={};
 let nombresAnexosActuales = {};
 let esCorreccion;
+let anexosPendientes = [];
 
 //
 //v1 
@@ -28,6 +29,16 @@ document.getElementById("Capturar" ).addEventListener("click", async () => {
 
         const formData = new FormData(formC);
         const data = {};
+     
+        for (const [key, value] of formData.entries()) {
+
+                        if (value instanceof File) continue;
+
+                               data[key] = value;
+        }
+ 
+
+   /*     
         for (const [key, value] of formData.entries()) {
      
                    if (!(value instanceof File)) {
@@ -47,12 +58,12 @@ document.getElementById("Capturar" ).addEventListener("click", async () => {
 
 
                             const base64 = await new Promise((resolve, reject) => {
-                            const reader = new FileReader();
+                                           const reader = new FileReader();
 
-                             reader.onload = () => resolve(reader.result);
-                              reader.onerror = () => reject(reader.error);
+                                           reader.onload = () => resolve(reader.result);
+                                           reader.onerror = () => reject(reader.error);
 
-                               reader.readAsDataURL(value);
+                                           reader.readAsDataURL(value);
         });
 
         if (!data.ArchivoAnexo) {
@@ -65,7 +76,7 @@ document.getElementById("Capturar" ).addEventListener("click", async () => {
             contenido: base64
         });
     }
-        };
+        };*/
 
         Object.keys(urlAnexosActuales).forEach(name => {
              data[name] = urlAnexosActuales[name];
@@ -77,7 +88,37 @@ document.getElementById("Capturar" ).addEventListener("click", async () => {
 data.esCorreccion=esCorreccion;
 
 try {
-  const partes = dividirData(data);
+
+    if (anexosPendientes.length > 0) {
+
+    data.ArchivoAnexo = [];
+
+    for (const elemento of anexosPendientes) {
+
+        const archivo = elemento.archivo;
+
+        const base64 = await new Promise((resolve, reject) => {
+
+            const reader = new FileReader();
+
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = () => reject(reader.error);
+
+            reader.readAsDataURL(archivo);
+        });
+
+        data.ArchivoAnexo.push({
+
+            nombre: archivo.name,
+            tipo: archivo.type || "application/octet-stream",
+            contenido: base64,
+            rutaRelativa: elemento.rutaRelativa
+
+        });
+    }
+}
+
+    const partes = dividirData(data);
 
 const res = await fetch(direccionEnlace, {
     method: "POST",
@@ -117,8 +158,14 @@ terminarEstadoCarga("Guardando");
 //        aviso.style.color = "green";
             
         formC.reset();
+        anexosPendientes = [];
         urlAnexosActuales = {};
         nombresAnexosActuales = {};
+        const contador = document.getElementById("contadorAnexos");
+
+         if (contador) {
+                      contador.textContent = "0 archivos seleccionados";
+         }
 //        let formularioVisible=document.getElementById("tablasFrame");
 
 //        formularioVisible.classList.add("paso");
@@ -140,6 +187,20 @@ terminarEstadoCarga("Guardando");
 });
 
 
+
+
+
+
+document.getElementById("btnArchivos")
+    .addEventListener("click", () => {
+        document.getElementById("inputArchivos").click();
+    });
+/*
+document.getElementById("btnCarpeta")
+    .addEventListener("click", () => {
+        document.getElementById("inputCarpeta").click();
+    });
+*/
 
 
 
@@ -167,7 +228,28 @@ async function cargarDatosporNoOficio() {
 //    urlCotizacionesActuales = {};
 //    nombresCotizacionesActuales = {};
 //    mostrarEstadoCarga("Cargando solicitud por folio");
-    const tipoDocumentoC = document
+            const noOficioC = document
+                     .getElementById("noOficioC")
+                     .value
+                     .trim();
+                 
+             const noTurnadoC = document
+                 .getElementById("noTurnadoC")
+                 .value
+                 .trim();
+             
+             if (Boolean(noOficioC) === Boolean(noTurnadoC)) {
+             
+                 alert(
+                "Ingresa únicamente el número de oficio " +
+                "o el número de turnado."
+            );
+        
+               return;
+        }
+
+/*
+const tipoDocumentoC = document
         .getElementById("tipoDocumentoC")
         .value
         .trim();
@@ -185,6 +267,7 @@ async function cargarDatosporNoOficio() {
         return;
     }
 
+*/
     // Cargar dependencia
 
 
@@ -196,7 +279,7 @@ try {
     body: JSON.stringify({
         action: "cargarUltimaVersion",
         noOficio:noOficioC,
-        tipoDocumento:tipoDocumentoC
+        noTurnado: noTurnadoC
     })
 });
 
@@ -265,7 +348,10 @@ formC.querySelectorAll('input[type="checkbox"]').forEach(campo => {
       
       // ⬇️ Ahora sí, restaurar la tabla
       restaurarTabla(data);
-
+      mostrarEnlaceCarpeta(
+                 data.urlCarpeta,
+                 data.noOficio
+      );
       esCorreccion=true;
 //  terminarEstadoCarga("Cargando solicitud por folio");
   alert("📂  datos de la solicitud cargados correctamente");
@@ -300,6 +386,60 @@ function mostrarEstadoGuardado(mensaje) {
         toast.classList.remove("mostrar");
     }, 2500);
 }
+
+document.getElementById("Convertir").addEventListener("click", async function() {
+//    urlCotizacionesActuales = {};
+//    nombresCotizacionesActuales = {};
+//    mostrarEstadoCarga("Cargando solicitud por folio");
+
+
+
+
+try {    
+    const res = await fetch(direccionEnlace, {
+    method: "POST",
+    body: JSON.stringify({
+        action: "convertirTabla-Base",
+        
+    })
+});
+
+
+
+
+
+
+const json = await res.json();
+
+if (!json.success || !json.data) {
+    alert("⚠️ " + (json.message || "Correos no convertidos"));
+    return;
+}
+
+
+
+
+
+
+
+
+
+      
+  alert("📂  datos de la tabla cargados en la base correctamente");
+//  let formularioVisible=document.getElementById("tablasFrame");
+
+//  formularioVisible.classList.remove("paso");
+
+} catch (e) {
+//    terminarEstadoCarga("Cargando solicitud por folio");
+    alert("⚠️ Error de conexión al cargar los datos");
+}
+  
+
+}
+ );
+
+
 
 function mostrarEstadoCarga(mensaje) {
 
@@ -445,6 +585,116 @@ document
 
 }
 
+function mostrarEnlaceCarpeta(url, noOficio) {
+
+    const contenedor =
+        document.getElementById("nombreCarpetaV");
+
+    contenedor.replaceChildren();
+
+    if (!url) return;
+
+    const enlace = document.createElement("a");
+
+    enlace.href = url;
+    enlace.target = "_blank";
+    enlace.rel = "noopener noreferrer";
+
+    enlace.textContent = `Carpeta del oficio: ${noOficio}`;
+
+    contenedor.appendChild(enlace);
+}
+
+
+
+
+
+
+
+function agregarAnexos(nuevosArchivos) {
+
+    for (const elemento of nuevosArchivos) {
+
+        const indice = anexosPendientes.findIndex(
+            item => item.rutaRelativa === elemento.rutaRelativa
+        );
+
+        if (indice === -1) {
+
+            anexosPendientes.push(elemento);
+
+        } else {
+
+            anexosPendientes[indice] = elemento;
+        }
+    }
+
+    document.getElementById("contadorAnexos").textContent =
+        `${anexosPendientes.length} archivos seleccionados`;
+}
+
+
+async function recuperarArchivos(entrada, rutaPadre = "") {
+
+    const ruta = rutaPadre
+        ? `${rutaPadre}/${entrada.name}`
+        : entrada.name;
+
+    // PRIMER CASO: La entrada es un archivo
+    if (entrada.isFile) {
+
+        const archivo = await new Promise((resolve, reject) => {
+
+            entrada.file(resolve, reject);
+
+        });
+
+        return [{
+            archivo: archivo,
+            rutaRelativa: ruta
+        }];
+    }
+
+    // SEGUNDO CASO: La entrada es una carpeta
+    if (entrada.isDirectory) {
+
+        const lector = entrada.createReader();
+
+        const archivosEncontrados = [];
+
+        while (true) {
+
+            const elementos = await new Promise((resolve, reject) => {
+
+                lector.readEntries(resolve, reject);
+
+            });
+
+            if (elementos.length === 0) break;
+
+            for (const elemento of elementos) {
+
+                const archivos = await recuperarArchivos(
+                    elemento,
+                    ruta
+                );
+
+                archivosEncontrados.push(...archivos);
+            }
+        }
+
+        return archivosEncontrados;
+    }
+
+    return [];
+}
+
+
+
+
+
+
+
 
 
 
@@ -459,6 +709,78 @@ mostrarEstadoCarga("Enviando solicitud, gracias por la espera");
 
 */
 
+const zonaAnexos = document.getElementById("zonaAnexos");
+
+// Permitir que se suelten archivos en la zona
+zonaAnexos.addEventListener("dragover", (event) => {
+    event.preventDefault();
+});
+
+// Recibir archivos o carpetas
+zonaAnexos.addEventListener("drop", async (event) => {
+
+    event.preventDefault();
+
+    // Obtener los elementos arrastrados
+    const elementos = Array.from(event.dataTransfer.items)
+        .filter(item => item.kind === "file")
+        .map(item => ({
+            entrada: item.webkitGetAsEntry?.() || null,
+            archivo: item.getAsFile()
+        }));
+
+    // Respaldo para archivos individuales
+    const archivosAlternativos = Array.from(
+        event.dataTransfer.files
+    );
+
+    const archivosEncontrados = [];
+
+    try {
+
+        if (elementos.length > 0) {
+
+            for (const elemento of elementos) {
+
+                if (elemento.entrada) {
+
+                    const archivos = await recuperarArchivos(
+                        elemento.entrada
+                    );
+
+                    archivosEncontrados.push(...archivos);
+
+                } else if (elemento.archivo) {
+
+                    archivosEncontrados.push({
+                        archivo: elemento.archivo,
+                        rutaRelativa: elemento.archivo.name
+                    });
+                }
+            }
+
+        } else {
+
+            for (const archivo of archivosAlternativos) {
+
+                archivosEncontrados.push({
+                    archivo,
+                    rutaRelativa: archivo.name
+                });
+            }
+        }
+        alert(
+                  archivosEncontrados.map(
+                                          elemento => elemento.rutaRelativa
+                                ).join("\n")
+       );
+        agregarAnexos(archivosEncontrados);
+
+    } catch (error) {
+
+        alert("Error al recuperar archivos: " + error.message);
+    }
+});
 
 
 
