@@ -43,7 +43,7 @@
         <a href="index.html" class="A5000"><img src="Inicio.png" class ="A5000" alt="IPN" title="Abrir Formulario Adquisición">
         </a>
  </div>
-
+<button  class="BotonChico"type="button" id="Convertir"> Cargar Base de correos</button>
 
 <!--    
     <div>
@@ -60,15 +60,24 @@
                                             <legend class="TablaLeg" >Rubros de Busqueda para corrección</legend>
                    <div class="botones">
                             <button  class="BotonChico"type="button" id="CargarCorreo"> Cargar correo</button>
-                            <button  class="BotonChico"type="button" id="CorregirCorreo"> Corregir correo</button>
                    </div>
                    <br>
     <label class="label_table" for="noOficioC">Numero de Oficio</label>
                     <input  type="text" name="noOficioC" id="noOficioC">
                     <br>
 
-                    <label class="label_table" for="tipoDocumentoC">TIPO DE DOCUMENTO</label>
-                    <textarea name="tipoDocumentoC" id="tipoDocumentoC" rows="2"></textarea>
+                     <label class="label_table" for="NoTurnado">
+                             Número de Turnado
+                      </label>
+
+                    <input
+                           type="number"
+                           name="noTurnadoC"
+                           id="noTurnadoC"
+                           placeholder="Se asignará al capturar"
+                    >
+
+
 </fieldset>
 
 </div> 
@@ -98,7 +107,20 @@
                   <tbody>
     
                             <tr>
-         
+                            
+                            <td>
+                                 <label class="label_table" for="NoTurnado">
+                                     Número de Turnado
+                                 </label>
+                             
+                                 <input
+                                     type="number"
+                                     name="NoTurnado"
+                                     id="NoTurnado"
+                                     placeholder="Se asignará al capturar"
+                                     readonly
+                                 >
+                           </td>    
                              <td>
                              <label class="label_table" for="folio">Folio CGPII</label>
                            <input type="text" name="folio"  id="folio">
@@ -112,7 +134,18 @@
                            
                      <td>
                             <label class="label_table" for="tipoDocumento">Tipo Documento</label>
-                            <input type="text" name="tipoDocumento" id="tipoDocumento">
+                            <select  name="tipoDocumento" id="tipoDocumento">
+                                <option value="">--Elija una opcion--</option>
+                                <option>ORIGINAL</option>
+                                <option >CORREO ELECTRONICO</option>
+                                <option >MEMORANDUM</option>
+                                <option >COPIA</option>
+                                <option >NOTA INFORMATIVA</option>
+                                <option >PLATAFORMA IPN</option>
+                                <option >INVITACION</option>
+                                <option >MINUTA</option> 
+                            </select>
+
                      </td>
                      
                      <td rowspan="7">
@@ -141,7 +174,11 @@
                <tr>
                        <td>
                                 <label  class="label_table" for="correspondencia">Correspondencia</label>
-                                <input type="text" name="correspondencia" id="correspondencia">
+                                <select  name="correspondencia" id="correspondencia">
+                                         <option value="">--Elija una opcion--</option>
+                                         <option>CORRESPONDENCIA</option>
+                                         <option>COPIA DE CONOCIMIENTO</option> 
+                                </select>
                        </td>
                                       
                        <td>
@@ -184,14 +221,40 @@
 
                                  
                                  <input
-                                       name="nombreCarpeta"
-                                       id="nombreCarpeta"
+                                       name="nombreCarpetaG"
+                                       id="nombreCarpetaG"
                                        class="input_tabla paso"
                                        aria-label="Nombre de la Carpeta"
                                        readonly
                                  >
                                 <div class="contenedorArchivo">
-                                <label class="label_table" for="ArchivoAnexo">Carpeta</label>
+                              
+
+
+                                    <div id="zonaAnexos"
+                                          data-compa2="nombreCarpetaG"
+                                          data-compa="urlCarpeta"
+                                          data-compa3="nombreaCarpetaV"
+                                      >
+    <p>Arrastra archivos o carpetas aquí</p>
+
+    <button type="button" id="btnArchivos">
+        Seleccionar archivos
+    </button>
+
+<!--    <button type="button" id="btnCarpeta">
+        Seleccionar carpeta
+    </button>
+    <input type="file" id="inputCarpeta"
+           webkitdirectory multiple hidden>
+-->
+    <input type="file" id="inputArchivos" multiple hidden>
+
+    
+</div>
+                              
+                              
+                                    <!--  <label class="label_table" for="ArchivoAnexo">Carpeta</label>
                                     <input
                                       type="file"
                                       id="ArchivoAnexo"
@@ -200,15 +263,42 @@
                                       data-compa2="nombreCarpeta"
                                       data-compa="urlCarpeta"
                                       data-compa3="nombreaArchivo"
+                                      webkitdirectory
                                       multiple
                                       accept=".pdf,.xlsx,.doc,.docx,.png,.jpg"
                                 >
+                                
+                                <label for="ArchivoAnexo">Seleccionar archivos</label>
+                                        <input
+                                              type="file"
+                                              id="ArchivoAnexo"
+                                              name="ArchivoAnexo"
+                                              class="archivoInput"
+                                              data-compa2="nombreCarpeta"
+                                              data-compa="urlCarpeta"
+                                              data-compa3="nombreaArchivo"
+                                              multiple
+                                              accept=".pdf,.xlsx,.doc,.docx,.png,.jpg"
+                                 >
 
+                                 <label for="CarpetaAnexo">Seleccionar carpeta completa</label>
+                                              <input
+                                               type="file"
+                                               id="CarpetaAnexo"
+                                               name="ArchivoAnexo"
+                                               class="archivoInput"
+                                              data-compa2="nombreCarpeta"
+                                              data-compa="urlCarpeta"
+                                              data-compa3="nombreaArchivo"
+                                               webkitdirectory
+                                               multiple
+                                >
+-->
                                <span 
-                                     id="nombreaArchivo" 
-                                     class="nombreArchivo"
+                                     id="nombreCarpetaV" 
+                                     class="nombreCarpetaV"
                               ></span>
-                
+                             <span id="contadorAnexos">0 archivos seleccionados</span>
 
 
                               <textarea
@@ -220,7 +310,7 @@
                                         style="resize:none;"
                                         aria-label="Url de la carpeta de Anexos"
                               > </textarea>  
-
+                            
 
                         </td>  
                                    
@@ -263,11 +353,28 @@
                              <input type="number"  name="numeroAnexos" id="numeroAnexos">
                        </td>  
                        <td>   <label class="label_table" for="medioTurnado">Medio Turnado</label>
-                                  <input class="label_table" type="text" name="medioTurnado" id="medioTurnado">
+                                  <select class="label_table"  name="medioTurnado" id="medioTurnado">
+                                    <option value="">--Elija una opcion--</option>
+                                    <option >CORREO</option>
+                                    <option >PLATAFORMA</option>
+                                    <option >FISICO</option>
+                                  </select>
                            </td>     
                            <td>     
                                   <label  class="label_table" for="instruccion">Instrucción</label>
-                                  <input type="text" name="instruccion" id="instruccion">
+                                  <select name="instruccion" id="instruccion">
+                                    <option value="">--Elija una opcion--</option>
+                                    <option >SU ATENCION PROCEDENTE</option>
+                                    <option >SU CONOCIMIENTO</option>
+                                    <option >PARA SU ANALISIS</option>
+                                    <option >PARA SU OPINION</option>
+                                    <option >DAR RESPUESTA</option>
+                                    <option >PRESENTAR PROPUESTA</option>
+                                    <option >TRATAR ACUERDO</option>
+                                    <option >PROCEDER EN LOS TERMINOS SOLICITADOS</option>
+                                    <option >SU DIFUSION</option>
+                                    <option >OTRO</option>
+                                  </select>
                         </td>     
 
                </tr>
@@ -316,3 +423,4 @@
 
 
 </html>
+
