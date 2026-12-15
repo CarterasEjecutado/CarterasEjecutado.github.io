@@ -1,4 +1,4 @@
-  const formC = document.getElementById("formCaptura");
+ const formC = document.getElementById("formCaptura");
 
  // const aviso = document.getElementById("aviso");   
 
@@ -784,4 +784,4 @@ zonaAnexos.addEventListener("drop", async (event) => {
 
 
 
-
+  
