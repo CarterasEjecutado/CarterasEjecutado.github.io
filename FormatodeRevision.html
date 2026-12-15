@@ -40,21 +40,34 @@
     <hr>
 
     <div class="bloque-5000">    
-       <fieldset class="capitulos">
+       <fieldset class="capitulos bloque-botones paso">
                   <legend>Inicio</legend>
-                  <p class="Just C5000">   </p>
+                  
+                          <a id="botonDeInicio"
+                           href="index.html" 
+                           class="A5000 "> 
+                                    <img src="Inicio.png"
+                                     class ="A5000"
+                                      alt="IPN"
+                                       title="Abrir Formulario Adquisición"
+                                       >
+                            </a>           
        </fieldset>
-        <a href="index.html" class="A5000"><img src="Inicio.png" class ="A5000" alt="IPN" title="Abrir Formulario Adquisición">
-        </a>
+
  </div>
-                     <div class="carga">
+                     <div id="carga" class="carga">
+                          <div class="tarjetaContacto">
                             <div class="DEP">     
-                                        <input  type="text" id="folioInput" placeholder="Ingresa tu folio">  
-                                        <button type="button" id="cargarArea">
+                                        <label for="usuarioInput" class="inicioSesion">Usuario</label>
+                                        <input  type="text" class="inicioSesion" id="usuarioInput" placeholder="Ingresa tu usuario">          
+
+                                        <label for="folioInput" class="inicioSesion">Contraseña</label>
+                                        <input  type="password" class="inicioSesion" id="folioInput" placeholder="Ingresa tu contraseña">  
+                                        <button type="button" class="inicioSesion BotonChico" id="cargarArea">
                                                     Cargar Area
                             </button>
                             </div>
-                            <div  class="">
+                            <div  class="paso">
                                 <label   for="area">Area</label>
                                  <select name="area" id="area" class="IGS" required>
                                     <option  value="">-Elija el area a la que pertenece su recepcion de correo-</option>
@@ -66,12 +79,17 @@
                                     <option value="DivProyectos">División de Proyectos e Infraestructura</option>                        
                                     
                                 </select>
-                            </div>    
+                            </div>
+                         </div>
                       </div>
 
     <!-- Datos principales -->
-<div class="tabla-scroll">     
-<table class=" tabla_style capturaDeDatos" title="Captura de datos">
+
+
+
+<div id="principal" class="principal paso" >
+    <div class="tabla-scroll">     
+<table class=" tabla_style capturaDeDatos " title="Captura de datos">
     <thead>
     <!---->
         <tr><th colspan="17"> General</th> <th colspan="3">direccion</th> <th colspan="3">division de Planeación y Prospectiva</th> <th colspan="3">division de Proyectos e Infraestructura</th><th colspan="3">Departamento de servicios Administrativos</th> <th colspan="3">Encargado de Acuerdos</th> </tr>
@@ -249,16 +267,16 @@
         
 </table> 
 </div>   
-<button  class="BotonChico"type="button" id="Guardar"> Guardar</button>
-    
+<p>Los cambios de respuesta se guardan automáticamente al modificar cada campo.</p>
+ </div>   
 
 </form>
+
+
 <div id="estadoCarga" class="toast-carga"></div>
 <div id="estadoGuardado" class="toast-guardado"></div>
-</body>
-
-
-<script src="codigoCarga.js"></script>   
+<script src="codigoCarga.js"></script>
+</body>   
 
 
 </html>
