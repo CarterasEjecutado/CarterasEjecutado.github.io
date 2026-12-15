@@ -8,6 +8,7 @@ let esCorreccion;
 let data = null;
 let sesion = null;
 
+
 const camposGeneralesEditables = new Set([
     "folio",
     "fechaRecepcion",
