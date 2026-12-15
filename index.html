@@ -28,6 +28,7 @@
 
   </div>
 
+<form id="Indice">
 
 
 <h1>Correo DPO</h1>
@@ -57,8 +58,63 @@
 </body>
 
 
-<script src="codigo.js"></script>   
+</form>
+<details id="administracionUsuarios">
 
+    <summary>Administración de usuarios</summary>
+
+    <div class="registro-usuarios">
+
+        <h3>Registrar nuevo usuario</h3>
+
+        <label for="passwordAdmin">
+            Contraseña del administrador
+        </label>
+
+        <input type="password" id="passwordAdmin">
+
+        <label for="usuarioNuevo">
+            Nuevo usuario
+        </label>
+
+        <input type="text" id="usuarioNuevo">
+
+        <label for="passwordNuevo">
+            Contraseña nueva
+        </label>
+
+        <input type="password" id="passwordNuevo">
+
+        <label for="areaNueva">
+            Área asignada
+        </label>
+
+        <select id="areaNueva">
+
+            <option value="">Seleccionar área</option>
+            <option value="Direccion">Dirección</option>
+            <option value="Acuerdos">Acuerdos</option>
+            <option value="Sadministrativos">
+                Servicios administrativos
+            </option>
+            <option value="DivPlaneacion">
+                División de Planeación
+            </option>
+            <option value="DivProyectos">
+                División de Proyectos
+            </option>
+
+        </select>
+
+        <button type="button" id="registrarUsuario">
+            Registrar usuario
+        </button>
+
+    </div>
+
+</details>
+
+<script src="administracionUsuarios.js"></script>
 
 </html>
 
