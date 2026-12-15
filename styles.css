@@ -552,3 +552,48 @@ a {
     opacity: 1;
     transform: translateY(0);
 }
+
+#administracionUsuarios {
+    max-width: 400px;
+    margin: 20px auto;
+}
+
+#administracionUsuarios summary {
+    cursor: pointer;
+    font-weight: bold;
+    padding: 10px;
+}
+
+.registro-usuarios {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+.registro-usuarios input,
+.registro-usuarios select {
+    padding: 8px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#registrarUsuario {
+    background-color: #9d2449;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#registrarUsuario:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+
+
