@@ -214,7 +214,6 @@ button:disabled { opacity: .55; cursor: wait; }
     border-collapse: separate;
     border-spacing: var(--separacion-tabla);
 }
-
 .capturaDeDatos th,
 .capturaDeDatos td {
     padding: 10px 8px;
@@ -351,9 +350,91 @@ button:disabled { opacity: .55; cursor: wait; }
         min-width: max(100px, var(--ancho-columna));
     }
 }
+#tablaBody input:not([type="checkbox"]):not([type="file"]),
+#tablaBody textarea {
+    border: none;
+    border-bottom: 1px solid #999;
+    border-radius: 0;
+    background: transparent;
+    outline: none;
+}
+
+/* Resaltar la línea al seleccionar el campo */
+#tablaBody input:not([type="checkbox"]):not([type="file"]):focus,
+#tablaBody textarea:focus {
+    border-bottom: 2px solid #2563eb;
+}
+
+.inicioSesion{
+    width: 150px !important;
+    padding:0 !important;
+    margin: 0 !important;
+    display: flex;
+
+}
+.carga:not(.paso) {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 60vh;
+        background-color: #611232;
+}
+.tarjetaContacto{
+    background-color: #ccc;
+    min-height: 15vh;
+    min-width:40vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 20px;
+}
+
+#principal {
+    max-width: 100%;
+    min-width: 0;
+}
+
+#principal .tabla-scroll {
+
+    width: 100%;
+    max-width: 100%;
+
+    height: calc(100dvh - var(--tabla-top, 200px) - 10px);
+
+    overflow-x: auto;
+    overflow-y: auto;
+
+    box-sizing: border-box;
+
+}
+
+#principal .capturaDeDatos {
+
+    width: max-content;
+    min-width: 100%;
+
+    border-collapse: separate;
+    border-spacing: 0;
+
+}
 
 
+#principal .capturaDeDatos thead {
 
+    position: sticky;
+    top: 0;
+    z-index: 20;
+
+    background-color: #9d2449;
+
+}
+
+#principal .capturaDeDatos thead th {
+
+    background-color: #9d2449;
+    color: white;
+
+}
 
 
 
