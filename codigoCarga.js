@@ -6,6 +6,25 @@ let urlAnexosActuales={};
 let nombresAnexosActuales = {};
 let esCorreccion;
 let data = null;
+let sesion = null;
+
+const camposGeneralesEditables = new Set([
+    "folio",
+    "fechaRecepcion",
+    "tipoDocumento",
+    "correspondencia",
+    "fechaFolio",
+    "remitente",
+    "dirigidoA",
+    "asunto",
+    "fechaLimite",
+    "fechaTurnado",
+    "medioTurnado",
+    "instruccion",
+    "archivadoEn"
+]);
+
+
 
 //
 //v1 
@@ -43,10 +62,7 @@ function agregarFila(numeroFila){
 
 
     fila.innerHTML = `
-                           <td 
-                                <input type="text" name="noTurnadoR${i}"  id="NoTurnadoR${i}" readonly data-original="noTurnado" data-fila=i>
-                                
-                                > </td>                    
+                           <td><input type="text" name="noTurnadoR${i}" id="noTurnadoR${i}" readonly data-original="noTurnado" data-fila="${i}"></td>                    
          
                            <td>
                            <input type="text" name="folioR${i}"  id="folioR${i}" readonly>
@@ -64,15 +80,15 @@ function agregarFila(numeroFila){
                      
 
                      <td>
-                                <textarea type="text" name="correspondenciaR${i}" id="correspondenciaR${i}" readonly></textarea>
+                                <textarea name="correspondenciaR${i}" id="correspondenciaR${i}" readonly></textarea>
                        </td>
                                       
                        <td>
-                                      <input type="date" name="fechaFolioR${i}" id="fechaFolioR${i}" readonly></textarea>
+                                      <input type="date" name="fechaFolioR${i}" id="fechaFolioR${i}" readonly>
                        </td>
                                       
                         <td>
-                                      <textarea type="text" name="noOficioR${i}" id="noOficioR${i}" readonly></textarea>
+                                      <textarea name="noOficioR${i}" id="noOficioR${i}" readonly></textarea>
 
                         </td>   
                       
@@ -83,7 +99,7 @@ function agregarFila(numeroFila){
 
                         <td>
                              
-                                   <textarea type="text" name="dirigidoAR${i}" id="dirigidoAR${i}"readonly></textarea>
+                                   <textarea name="dirigidoAR${i}" id="dirigidoAR${i}" readonly></textarea>
 
                         </td>
                          
@@ -157,10 +173,10 @@ function agregarFila(numeroFila){
                             <textarea class="label_table" type="text" name="medioTurnadoR${i}" id="medioTurnadoR${i}" readonly></textarea>
                        </td>     
                         <td>     
-                                  <textarea type="text" name="instruccionR${i}" id="instruccionR${i}" readonly></textarea>
+                                  <textarea name="instruccionR${i}" id="instruccionR${i}" readonly></textarea>
                         </td>     
                         <td>
-                                     <textarea type="text" name="archivadoEnR${i}" id="archivadoEnR${i}" readonly></textarea>
+                                     <textarea name="archivadoEnR${i}" id="archivadoEnR${i}" readonly></textarea>
                         </td>
                         
                         <td class="paso">
@@ -169,13 +185,13 @@ function agregarFila(numeroFila){
                         
                         </td>     
                            <td>
-                                     <textarea  type="text" name="estatusA1R${i}" id="estatusA1R${i}">
+                                     <textarea name="estatusA1R${i}" id="estatusA1R${i}"></textarea>
                          </td>     
                            <td>
                                      <textarea name="observacionesA1R${i}" id="observacionesA1R${i}" ></textarea>
                           </td>     
                           <td>
-                                     <textarea type="file" name="archivoRespuestaA1R${i}" id="archivoRespuestaA1R${i}"></textarea>
+                                     <input type="file" name="archivoRespuestaA1R${i}" id="archivoRespuestaA1R${i}">
                           </td>
                            
                           <td class="paso">
@@ -185,14 +201,14 @@ function agregarFila(numeroFila){
                         </td>     
 
                            <td>
-                                     <textarea  type="text" name="estatusA2R${i}" id="estatusA2R${i}"></textarea>
+                                     <textarea name="estatusA2R${i}" id="estatusA2R${i}"></textarea>
                          </td>     
                         
                          <td>
                                      <textarea name="observacionesA2R${i}" id="observacionesA2R${i}" ></textarea>
                           </td>     
                           <td>
-                                     <textarea type="file" name="archivoRespuestaA2R${i}" id="archivoRespuestaA2R${i}"></textarea>
+                                     <input type="file" name="archivoRespuestaA2R${i}" id="archivoRespuestaA2R${i}">
                           </td>
 
 
@@ -206,13 +222,13 @@ function agregarFila(numeroFila){
                         
                         </td>     
                            <td>
-                                     <textarea  type="text" name="estatusA3R${i}" id="estatusA3R${i}"></textarea>
+                                     <textarea name="estatusA3R${i}" id="estatusA3R${i}"></textarea>
                          </td>     
                            <td>
                                      <textarea name="observacionesA3R${i}" id="observacionesA3R${i}" ></textarea>
                           </td>     
                           <td>
-                                     <textarea type="file" name="archivoRespuestaA3R${i}" id="archivoRespuestaA3R${i}"></textarea>
+                                     <input type="file" name="archivoRespuestaA3R${i}" id="archivoRespuestaA3R${i}">
                           </td>
 
 
@@ -222,13 +238,13 @@ function agregarFila(numeroFila){
                         
                         </td>     
                            <td>
-                                     <textarea  type="text" name="estatusA4R${i}" id="estatusA4R${i}"></textarea>
+                                     <textarea name="estatusA4R${i}" id="estatusA4R${i}"></textarea>
                          </td>     
                            <td>
                                      <textarea name="observacionesA4R${i}" id="observacionesA4R${i}" ></textarea>
                           </td>     
                           <td>
-                                     <textarea type="file" name="archivoRespuestaA4R${i}" id="archivoRespuestaA4R${i}"></textarea>
+                                     <input type="file" name="archivoRespuestaA4R${i}" id="archivoRespuestaA4R${i}">
                           </td>
 
 
@@ -240,13 +256,13 @@ function agregarFila(numeroFila){
                         
                         </td>     
                            <td>
-                                     <textarea  type="text" name="estatusA5R${i}" id="estatusA5R${i}"></textarea>
+                                     <textarea name="estatusA5R${i}" id="estatusA5R${i}"></textarea>
                          </td>     
                            <td>
                                      <textarea name="observacionesA5R${i}" id="observacionesA5R${i}" ></textarea>
                           </td>     
                           <td>
-                                     <textarea type="file" name="archivoRespuestaA5R${i}" id="archivoRespuestaA5R${i}"></textarea>
+                                     <input type="file" name="archivoRespuestaA5R${i}" id="archivoRespuestaA5R${i}">
                           </td>
 
                
@@ -255,15 +271,6 @@ function agregarFila(numeroFila){
     tbody.appendChild(fila);
 
 }
-const AreaFolios = new Map([
-   
-    ["Admin_140601"     ,"Admin"           ],
-    ["Acuerdos_140703"  ,"Acuerdos"        ],
-    ["Sadmin_430709"    ,"Sadministrativos"],
-    ["Direc_650478"     ,"Direccion"   ], 
-    ["DivPlan_890320"   ,"DivPlaneacion"   ],  
-    ["DivProye_154456"  ,"DivProyectos"   ] 
-]);
 function setSelectValue(selectId, value) {
   const select = document.getElementById(selectId);
   if (!select) return;
@@ -320,37 +327,10 @@ function convertirBaseAObjeto(registros) {
 
 
 
+
 document
     .getElementById("cargarArea")
     .addEventListener("click", cargarDatosPorFolio);
-
-    async function cargarfoliotest(){
-    const folio = document
-        .getElementById("folioInput")
-        .value
-        .trim();
-
-    if (!folio) {
-        alert("Ingrese un folio.");
-        return;
-    }
-    const areaSel = AreaFolios.get(folio);
-
-    if (!areaSel) {
-        alert("Folio no encontrado.");
-        return;
-    }
-
-    // Cargar dependencia
-setSelectValue(
-        "area",
-        areaSel
-    );
-}
-const folio = document
-        .getElementById("folioInput")
-        .value
-        .trim();
 const areaInput = document
         .getElementById("area");
 const areaEncabezado = document
@@ -397,6 +377,8 @@ function mostrarEstadoCarga(mensaje) {
 }
 
 function terminarEstadoCarga(mensaje) {
+    clearInterval(temporizadorEspera);
+    temporizadorEspera = null;
 
     const toast = document.getElementById("estadoCarga");
 
@@ -439,6 +421,14 @@ function mostrarEnlaceArchivo(campo, url, nombre) {
 
 
 
+function fechaParaInput(valor) {
+    const texto = String(valor ?? "").trim();
+    const iso = texto.match(/^(\d{4}-\d{2}-\d{2})(?:T|$)/);
+    if (iso) return iso[1];
+    const local = texto.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+    return local ? `${local[3]}-${local[2]}-${local[1]}` : "";
+}
+
 function restaurarTabla(data) {
 
     const tbody = document.getElementById("tablaBody");
@@ -472,14 +462,20 @@ if (campo.type === "checkbox") {
         valor === true ||
         valor === "true" ||
         valor === "on" ||
-        valor === 1;
+        valor === 1 ||
+         valor === "1" ||
+         String(valor).toLowerCase() === "true";
 
 } else if (campo.type === "file") {
 
     // Los archivos no se restauran asignando .value
     return;
 
-} else if (campo.tagName === "TD") {
+} else if (campo.type === "date") {
+
+     campo.value = fechaParaInput(valor);
+
+ } else if (campo.tagName === "TD") {
 
     campo.textContent = valor ?? "";
 
@@ -529,6 +525,8 @@ const areasRespuesta = {
     5: "Acuerdos"
 };
 
+//-----------------------------------------------listenner de respuestas-----------------------------------------
+
 document.getElementById("tablaBody")
     .addEventListener("change", async function(event) {
 
@@ -553,23 +551,24 @@ document.getElementById("tablaBody")
             Number(fila.dataset.filaHoja) !== filaHoja
         ) return;
 
-        const areaActual =
-            document.getElementById("area").value;
+        const areaActual = sesion?.area;
 
         // Cada área modifica únicamente sus respuestas.
         // El administrador puede editar cualquiera.
-        if (areaActual !== "Admin" && areaActual !== area) {
+        if (!sesion || (areaActual !== "Admin" && areaActual !== area)) {
             return;
         }
 
         const noOficio =
             document.getElementById(`noOficioR${filaHoja}`)?.value.trim();
 
-        const tipoDocumento =
-            document.getElementById(`tipoDocumentoR${filaHoja}`)?.value.trim();
+        const noTurnado =
+            document.getElementById(`noTurnadoR${filaHoja}`)?.value.trim();
 
         let valor;
+//         const credenciales = sesion;
 
+        try {
         if (campoHTML.type === "checkbox") {
             valor = campoHTML.checked;
 
@@ -590,15 +589,16 @@ document.getElementById("tablaBody")
             valor = campoHTML.value;
         }
 
-        try {
-
+            campoHTML.disabled = true;
             const res = await fetch(direccionEnlace, {
                 method: "POST",
                 body: JSON.stringify({
                     action: "guardarCambioRespuesta",
                     filaHoja,
                     noOficio,
-                    tipoDocumento,
+                    noTurnado,
+                    //usuario: credenciales.usuario,
+                    //folio: credenciales.folio,
                     area,
                     campo: nombreCampo,
                     valor
@@ -640,6 +640,8 @@ document.getElementById("tablaBody")
             alert(
                 `No se guardó ${campoHTML.name}: ${error.message}`
             );
+        } finally {
+            campoHTML.disabled = false;
         }
     });
 
@@ -661,6 +663,127 @@ function leerArchivoRespuesta(archivo) {
         lector.readAsDataURL(archivo);
     });
 }
+
+
+
+//--------------------------------------------listenner de guardado de datos general---------------------------------------------------
+
+
+
+document.getElementById("tablaBody")
+    .addEventListener("change", async function(event) {
+
+        const campoHTML = event.target;
+
+        const coincidencia = campoHTML.name?.match(
+            /^(.+)R(\d+)$/
+        );
+
+        if (!coincidencia) return;
+
+        const campo = coincidencia[1];
+
+        const filaHoja = Number(coincidencia[2]);
+
+        if (!camposGeneralesEditables.has(campo)) return;
+
+        if (sesion?.area !== "Admin") return;
+
+        const noTurnado = document
+            .getElementById(`noTurnadoR${filaHoja}`)
+            .value;
+
+        const noOficio = document
+            .getElementById(`noOficioR${filaHoja}`)
+            .value.trim();
+
+        const valor = campoHTML.value;
+
+        const valorAnterior = data[campoHTML.name] ?? "";
+
+        campoHTML.disabled = true;
+
+        try {
+
+            const res = await fetch(direccionEnlace, {
+
+                method: "POST",
+
+                body: JSON.stringify({
+
+                    action: "guardarCambioGeneral",
+
+                    usuario: sesion.usuario,
+                    folio: sesion.folio,
+
+                    filaHoja,
+                    noTurnado,
+                    noOficio,
+                    campo,
+                    valor
+
+                })
+
+            });
+
+            if (!res.ok) {
+                throw new Error("Error de comunicación");
+            }
+
+            const resultado = await res.json();
+
+            if (!resultado.success) {
+
+                throw new Error(resultado.message);
+
+            }
+
+            data[campoHTML.name] = valor;
+
+            console.log("Cambio general guardado:", campo);
+
+        } catch (error) {
+
+            campoHTML.value = valorAnterior;
+
+            alert("No se guardó el cambio: " + error.message);
+
+        } finally {
+
+            campoHTML.disabled = false;
+
+        }
+
+    });
+
+
+//------------------------------------------------------tamaño de la ventana(para los encabezados)-------------------------------------------------------
+
+    function ajustarAlturaTabla() {
+
+    const contenedor = document.querySelector(
+        "#principal .tabla-scroll"
+    );
+
+    if (!contenedor || !contenedor.getClientRects().length) {
+        return;
+    }
+
+    const posicion = contenedor
+        .getBoundingClientRect().top;
+
+    contenedor.style.setProperty(
+        "--tabla-top",
+        `${posicion}px`
+    );
+
+}
+
+
+window.addEventListener("resize", ajustarAlturaTabla);
+
+
+
 
 
 
@@ -694,6 +817,22 @@ function mostrarColumnasPorArea(area) {
         "tbody tr"
     );
 
+    filas.forEach(fila => {
+
+    fila.querySelectorAll("input, textarea").forEach(campo => {
+
+        const nombre = campo.name.replace(/R\d+$/, "");
+
+        if (camposGeneralesEditables.has(nombre)) {
+
+            campo.readOnly = !esAdmin;
+
+            }
+
+         });
+
+    });
+
     // Grupo 0: columnas generales (1 a 17)
     // Grupos 1 a 5: cuatro columnas por área
     for (let grupo = 1; grupo <= 5; grupo++) {
@@ -705,6 +844,7 @@ function mostrarColumnasPorArea(area) {
 
         if (titulo) {
             titulo.style.display = visible ? "" : "none";
+            titulo.colSpan = 3;
 
             // Solo Admin ve nombres de áreas
             titulo.style.visibility =
@@ -729,7 +869,7 @@ function mostrarColumnasPorArea(area) {
             }
 */
 if (encabezado) {
-                    encabezado.style.display = visible ? "" : "none";
+                    encabezado.style.display = visible && columna !== inicio ? "" : "none";
                     encabezado.style.visibility = visible ? "visible" : "hidden";
 }
 
@@ -739,7 +879,10 @@ if (encabezado) {
 
                 if (celda) {
                     celda.style.display =
-                        visible ? "" : "none";
+                        visible && columna !== inicio ? "" : "none";
+                    celda.querySelectorAll("input, textarea, select").forEach(campo => {
+                        campo.disabled = !visible;
+                    });
                 }
 
             });
@@ -749,100 +892,73 @@ if (encabezado) {
 
 
 
-
-
-
 async function cargarDatosPorFolio() {
-      
-      const folio = document
-        .getElementById("folioInput")
-        .value
-        .trim();
-
-    if (!folio) {
-        alert("Ingrese un folio.");
-        return;
-    }
-    const areaSel = AreaFolios.get(folio);
-
-    if (!areaSel) {
-        alert("Folio no encontrado.");
-        return;
-    }
+    const usuario = document.getElementById("usuarioInput").value.trim();
+    const folio = document.getElementById("folioInput").value.trim();
     const boton = document.getElementById("cargarArea");
+    const principal = document.getElementById("principal");
+    const carga = document.getElementById("carga");
+
+    if (!usuario || !folio) {
+        alert("Ingrese usuario y contraseña.");
+        return;
+    }
+
     boton.disabled = true;
-    mostrarEstadoCarga("Cargando registros");
-    // Cargar dependencia
-    setSelectValue(
-        "area",
-        areaSel
-              );
-
-try {      
-const res = await fetch(direccionEnlace,{
-    method:"POST",
-    body: JSON.stringify({
-        action:"cargarTabla",
-        area:areaSel
-    })
-});
- if (!res.ok) {
-            throw new Error("Error HTTP " + res.status);
+    sesion = null;
+    mostrarEstadoCarga("Iniciando sesión");
+    try {
+        const res = await fetch(direccionEnlace, {
+            method: "POST",
+            body: JSON.stringify({action: "iniciodeSesion", usuario, folio})
+        });
+        if (!res.ok) throw new Error("Error HTTP " + res.status);
+        const respuesta = await res.json();
+        if (respuesta.success !== true) {
+            throw new Error(respuesta.message || "No fue posible iniciar sesión");
         }
-
-
-
-const respuesta = await res.json();
-
- if (respuesta.success !== true) {
-            throw new Error(
-                respuesta.message ||
-                respuesta.error ||
-                "No fue posible cargar los registros"
-            );
+        if (!Array.isArray(respuesta.data)) {
+            throw new Error("Apps Script no devolvió un arreglo de registros");
         }
-
-
-
-
-if (!Array.isArray(respuesta.data)) {
-            throw new Error(
-                "Apps Script no devolvió un arreglo de registros"
-            );
-        }        
-
-// Apps Script debe devolver un arreglo
-const registros = respuesta.data;
-
-
-
-
-
-// Convertimos toda la base en un objeto
-const objetoCompleto = convertirBaseAObjeto(registros);
-
-// Creamos las filas y asignamos sus valores
-restaurarTabla(objetoCompleto);
-
-// Conservamos el objeto para utilizarlo después
-data = objetoCompleto;
-
-mostrarColumnasPorArea(areaSel);
-
-alert(
-            `Se cargaron ${objetoCompleto.__filas.length} registros.`
-        );
-
+        const area = respuesta.area || usuario;
+        if (![...areaInput.options].some(opcion => opcion.value === area && area)) {
+            throw new Error("Área no reconocida");
+        }
+        mostrarEstadoCarga("Cargando datos");
+        const objetoCompleto = convertirBaseAObjeto(respuesta.data);
+        restaurarTabla(objetoCompleto);
+        setSelectValue("area", area);
+        mostrarColumnasPorArea(area);
+        data = objetoCompleto;
+        sesion = {
+                  usuario: usuario,
+                  area: area,
+                  folio: folio
+                };
+        document.getElementById("folioInput").value = "";
+        carga.classList.add("paso");
+        principal.classList.remove("paso")
+        ajustarAlturaTabla();
+        alert(`Se cargaron ${objetoCompleto.__filas.length} registros.`);
     } catch (error) {
-
+        sesion = null;
+        principal.classList.add("paso");
+        carga.classList.remove("paso");
         console.error("Error de carga:", error);
-
         alert("Error al cargar: " + error.message);
-
     } finally {
-
         terminarEstadoCarga();
         boton.disabled = false;
-
     }
 }
+
+form.addEventListener("submit", event => event.preventDefault());
+for (const id of ["usuarioInput", "folioInput"]) {
+    document.getElementById(id).addEventListener("keydown", event => {
+        if (event.key === "Enter") {
+            event.preventDefault();
+            if (!document.getElementById("cargarArea").disabled) cargarDatosPorFolio();
+        }
+    });
+}
+
