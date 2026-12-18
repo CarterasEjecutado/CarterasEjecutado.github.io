@@ -436,7 +436,26 @@ button:disabled { opacity: .55; cursor: wait; }
 
 }
 
+.dropAnexosRevision {
+    border: 2px dashed #999;
+    border-radius: 6px;
+    padding: 12px;
+    margin-top: 8px;
+    min-width: 150px;
+    text-align: center;
+    font-size: 12px;
+    background: #f7f7f7;
+    cursor: copy;
+}
 
+.dropAnexosRevision[hidden] {
+    display: none;
+}
+
+.dropAnexosRevision.arrastrando {
+    background: #e4f4e7;
+    border-color: #36834b;
+}
 
 
 
