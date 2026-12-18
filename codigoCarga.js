@@ -1,4 +1,4 @@
-const form = document.getElementById("formRevision");
+const form = document.getElementById("formRevision" );
 
  // const aviso = document.getElementById("aviso");   
 
@@ -7,7 +7,6 @@ let nombresAnexosActuales = {};
 let esCorreccion;
 let data = null;
 let sesion = null;
-
 
 const camposGeneralesEditables = new Set([
     "folio",
@@ -135,6 +134,13 @@ function agregarFila(numeroFila){
                                      > </textarea>  
 
                                 </div>
+                                <div class="dropAnexosRevision"
+                                            data-fila="${i}"
+                                           hidden>
+                                           Arrastra archivos o carpetas aquí 
+                                </div>
+
+
                         </td>  
                                    
 
@@ -800,6 +806,13 @@ function mostrarColumnasPorArea(area) {
     };
 
     const esAdmin = area === "Admin";
+    
+    document.querySelectorAll(".dropAnexosRevision")
+    .forEach(zona => {
+        zona.hidden = !esAdmin;
+    });
+
+
     const grupoVisible = grupos[area];
 
     const tabla = document.querySelector(
@@ -890,6 +903,261 @@ if (encabezado) {
         }
     }
 }
+
+//----------------------------zona de guardado de archivos arrastrados
+
+tbody.addEventListener("dragover", e => {
+
+    const zona = e.target.closest(".dropAnexosRevision");
+
+    if (!zona || sesion?.usuario !== "Admin") return;
+
+    e.preventDefault();
+
+    zona.classList.add("arrastrando");
+});
+
+tbody.addEventListener("dragleave", e => {
+
+    const zona = e.target.closest(".dropAnexosRevision");
+
+    zona?.classList.remove("arrastrando");
+});
+
+tbody.addEventListener("drop", async e => {
+
+    const zona = e.target.closest(".dropAnexosRevision");
+
+    if (!zona) return;
+
+    e.preventDefault();
+    zona.classList.remove("arrastrando");
+
+    if (sesion?.usuario !== "Admin") return;
+
+    if (zona.dataset.cargando === "true") return;
+
+    const filaHoja = Number(zona.dataset.fila);
+
+    const noOficio = document
+        .getElementById(`noOficioR${filaHoja}`).value.trim();
+
+    const noTurnado = document
+        .getElementById(`noTurnadoR${filaHoja}`).value.trim();
+
+    // Recuperar los archivos antes de ejecutar operaciones asíncronas.
+    const elementos = Array.from(e.dataTransfer.items)
+        .filter(item => item.kind === "file")
+        .map(item => ({
+            entrada: item.webkitGetAsEntry?.(),
+            archivo: item.getAsFile()
+        }));
+
+    const archivosAlternativos = Array.from(e.dataTransfer.files);
+
+    zona.dataset.cargando = "true";
+
+    let guardados = 0;
+
+    try {
+
+        const archivos = [];
+
+        for (const elemento of elementos) {
+
+            if (elemento.entrada) {
+
+                archivos.push(
+                    ...await recuperarArchivos(elemento.entrada)
+                );
+
+            } else if (elemento.archivo) {
+
+                archivos.push({
+                    archivo: elemento.archivo,
+                    rutaRelativa: elemento.archivo.name
+                });
+            }
+        }
+
+        if (!elementos.length) {
+            for (const archivo of archivosAlternativos) {
+                archivos.push({
+                    archivo,
+                    rutaRelativa: archivo.name
+                });
+            }
+        }
+
+        if (!archivos.length) return;
+
+        if (!confirm(`¿Agregar ${archivos.length} archivos al oficio ${noOficio}?`)) {
+            return;
+        }
+
+        for (const elemento of archivos) {
+
+            await agregarAnexoRevision(
+                filaHoja,
+                noOficio,
+                noTurnado,
+                elemento
+            );
+
+            guardados++;
+
+            zona.textContent =
+                `Guardados ${guardados} de ${archivos.length}`;
+        }
+
+        alert("Anexos agregados correctamente");
+
+    } catch (error) {
+
+        alert(`Archivos guardados: ${guardados}\n${error.message}`);
+
+    } finally {
+
+        delete zona.dataset.cargando;
+
+        zona.textContent = "Arrastra archivos o carpetas aquí";
+    }
+});
+
+
+async function recuperarArchivos(entrada, rutaPadre = "") {
+
+    const ruta = rutaPadre
+        ? `${rutaPadre}/${entrada.name}`
+        : entrada.name;
+
+    // PRIMER CASO: La entrada es un archivo
+    if (entrada.isFile) {
+
+        const archivo = await new Promise((resolve, reject) => {
+
+            entrada.file(resolve, reject);
+
+        });
+
+        return [{
+            archivo: archivo,
+            rutaRelativa: ruta
+        }];
+    }
+
+    // SEGUNDO CASO: La entrada es una carpeta
+    if (entrada.isDirectory) {
+
+        const lector = entrada.createReader();
+
+        const archivosEncontrados = [];
+
+        while (true) {
+
+            const elementos = await new Promise((resolve, reject) => {
+
+                lector.readEntries(resolve, reject);
+
+            });
+
+            if (elementos.length === 0) break;
+
+            for (const elemento of elementos) {
+
+                const archivos = await recuperarArchivos(
+                    elemento,
+                    ruta
+                );
+
+                archivosEncontrados.push(...archivos);
+            }
+        }
+
+        return archivosEncontrados;
+    }
+
+    return [];
+}
+
+
+
+
+
+async function agregarAnexoRevision(
+    filaHoja,
+    noOficio,
+    noTurnado,
+    elemento
+) {
+
+    if (sesion?.usuario !== "Admin") {
+        throw new Error("Operación no permitida");
+    }
+
+    if (elemento.archivo.size > 3 * 1024 * 1024) {
+        throw new Error(
+            `Archivo demasiado grande: ${elemento.archivo.name}`
+        );
+    }
+
+    const archivo = await leerArchivoRespuesta(elemento.archivo);
+
+    archivo.rutaRelativa = elemento.rutaRelativa;
+
+    const res = await fetch(direccionEnlace, {
+        method: "POST",
+
+        body: JSON.stringify({
+            action: "agregarAnexoRevision",
+            usuario: sesion.usuario,
+            folio: sesion.folio,
+            filaHoja,
+            noOficio,
+            noTurnado,
+            archivo
+        })
+    });
+
+    if (!res.ok) {
+        throw new Error("Error de conexión");
+    }
+
+    const json = await res.json();
+
+    if (!json.success) {
+        throw new Error(json.message);
+    }
+
+    document.getElementById(`urlCarpetaR${filaHoja}`).value =
+        json.urlCarpeta;
+
+    document.getElementById(`nombreCarpetaR${filaHoja}`).value =
+        json.nombreCarpeta;
+
+    mostrarEnlaceArchivo(
+        document.getElementById(`nombreaArchivoR${filaHoja}`),
+        json.urlCarpeta,
+        "Abrir anexos"
+    );
+
+    if (data) {
+        data[`urlCarpetaR${filaHoja}`] = json.urlCarpeta;
+        data[`nombreCarpetaR${filaHoja}`] = json.nombreCarpeta;
+    }
+}
+
+
+
+//--------------------------termina la carga de archivos
+
+
+
+
+
+
+
+
 
 
 
