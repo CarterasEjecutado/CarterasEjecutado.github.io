@@ -1,0 +1,158 @@
+/* Cargar DESPUÉS de stylesRevision.css.
+   La tabla conserva su contenedor de scroll y sus encabezados originales. */
+
+/* Mantener todas las cabeceras por encima de las celdas fijas.
+   Solo afecta a cabeceras posicionadas por el CSS existente. */
+#principal .capturaDeDatos thead > tr:first-child > th { z-index: 25; }
+#principal .capturaDeDatos thead > tr:nth-child(2) > th { z-index: 20; }
+
+/* Fijar exclusivamente la primera columna de datos; no el grupo General (colspan). */
+#principal .capturaDeDatos tbody > tr > td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 3;
+    background: var(--blanco, #fff);
+    box-shadow: 3px 0 4px rgba(0, 0, 0, .12);
+}
+
+#principal .capturaDeDatos thead > tr:nth-child(2) > th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 30;
+    background: var(--guinda, #611232);
+    box-shadow: 3px 0 4px rgba(0, 0, 0, .16);
+}
+
+/* No modifica top, altura ni scroll vertical de los encabezados existentes. */
+#principal .capturaDeDatos tr.revision-fila-filtrada {
+    display: none !important;
+}
+
+.revision-barra-filtros {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 8px;
+    font-size: 13px;
+}
+
+.revision-barra-filtros button,
+.revision-menu-filtro button {
+    height: auto;
+    min-height: 32px;
+    padding: 5px 12px;
+    border: 1px solid #c7bcc1;
+    border-radius: 6px;
+    font: inherit;
+}
+
+#principal .capturaDeDatos .revision-boton-filtro {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    width: 23px;
+    min-width: 23px;
+    height: 22px;
+    margin: 3px 0 0 5px;
+    padding: 0;
+    border: 1px solid rgba(255,255,255,.45);
+    border-radius: 4px;
+    background: rgba(255,255,255,.18);
+    color: #fff;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+#principal .capturaDeDatos .revision-boton-filtro:hover,
+#principal .capturaDeDatos .revision-boton-filtro:focus-visible {
+    background: rgba(255,255,255,.35);
+}
+
+#principal .capturaDeDatos .revision-boton-filtro.revision-filtro-activo {
+    background: #e5cf87;
+    color: #52122c;
+    border-color: #e5cf87;
+}
+
+.revision-menu-filtro {
+    position: fixed;
+    z-index: 10000;
+    width: min(300px, calc(100vw - 16px));
+    max-height: calc(100vh - 16px);
+    box-sizing: border-box;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 12px;
+    text-align: left;
+    color: #29242a;
+    background: #fff;
+    border: 1px solid #c7bcc1;
+    border-radius: 8px;
+    box-shadow: 0 7px 24px rgba(0,0,0,.2);
+    font: 13px/1.4 system-ui, sans-serif;
+}
+
+.revision-titulo-filtro { overflow-wrap: anywhere; }
+
+.revision-menu-filtro .revision-buscar-filtro {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 7px 9px;
+    border: 1px solid #c7bcc1;
+    border-radius: 5px;
+    font: inherit;
+}
+
+.revision-menu-filtro .revision-seleccionar-todo,
+.revision-menu-filtro .revision-item-filtro {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 5px 2px;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    color: #29242a;
+}
+
+.revision-menu-filtro .revision-item-filtro[hidden] {
+    display: none !important;
+}
+
+.revision-menu-filtro input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin: 2px 0 0;
+    flex: 0 0 16px;
+    accent-color: #611232;
+}
+
+.revision-lista-filtro {
+    min-height: 40px;
+    max-height: min(240px, 40vh);
+    overflow: auto;
+    border-top: 1px solid #e7e0e3;
+    border-bottom: 1px solid #e7e0e3;
+    padding: 4px 0;
+}
+
+.revision-acciones-filtro {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.revision-acciones-filtro .revision-aplicar-filtro {
+    background: #611232;
+    color: #fff;
+    border-color: #611232;
+}
+
+.revision-acciones-filtro .revision-aplicar-filtro:hover {
+    background: #7b1e43;
+}
